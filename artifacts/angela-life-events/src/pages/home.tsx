@@ -8,6 +8,7 @@ import { Testimonials } from '@/components/testimonials';
 import { Contact } from '@/components/contact';
 import { Footer } from '@/components/footer';
 import { UpcomingEvents } from '@/components/upcoming-events';
+import { VideoShowcase } from '@/components/video-showcase';
 
 export function Home() {
   return (
@@ -16,6 +17,7 @@ export function Home() {
       <Hero />
       <Services />
       <Gallery />
+      <VideoShowcase />
       <UpcomingEvents />
       <WhyChooseUs />
       <Testimonials />
