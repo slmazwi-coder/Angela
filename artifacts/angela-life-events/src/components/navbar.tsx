@@ -6,6 +6,7 @@ import logoImg from "@assets/FB_IMG_1782968633309_1782969818586.jpg";
 const navLinks = [
   { name: 'Services', href: '#services' },
   { name: 'Gallery', href: '#gallery' },
+  { name: 'Events', href: '#events' },
   { name: 'Why Us', href: '#why-us' },
   { name: 'Testimonials', href: '#testimonials' },
   { name: 'Contact', href: '#contact' },

@@ -7,6 +7,7 @@ import { WhyChooseUs } from '@/components/why-choose-us';
 import { Testimonials } from '@/components/testimonials';
 import { Contact } from '@/components/contact';
 import { Footer } from '@/components/footer';
+import { UpcomingEvents } from '@/components/upcoming-events';
 
 export function Home() {
   return (
@@ -15,6 +16,7 @@ export function Home() {
       <Hero />
       <Services />
       <Gallery />
+      <UpcomingEvents />
       <WhyChooseUs />
       <Testimonials />
       <Contact />
