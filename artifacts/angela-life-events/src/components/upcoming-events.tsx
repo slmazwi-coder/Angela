@@ -82,13 +82,13 @@ export function UpcomingEvents() {
               className="group grid md:grid-cols-2 gap-0 overflow-hidden border border-border/40 bg-card"
               data-testid={`event-card-${event.id}`}
             >
-              <div className="relative overflow-hidden aspect-[4/3] md:aspect-auto">
+              <div className="relative overflow-hidden bg-black flex items-center justify-center min-h-[20rem] md:min-h-full">
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full max-h-[36rem] object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
                 <span className="absolute top-4 left-4 bg-primary text-primary-foreground text-xs uppercase tracking-widest px-3 py-1.5 font-medium">
                   {event.badge}
                 </span>

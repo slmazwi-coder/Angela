@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, X, Film } from 'lucide-react';
+import { Play, X } from 'lucide-react';
+import event1 from '@assets/videos/event-1.mp4';
+import event2 from '@assets/videos/event-2.mp4';
+import event3 from '@assets/videos/event-3.mp4';
+import poster1 from '@assets/videos/poster-1.jpg';
+import poster2 from '@assets/videos/poster-2.jpg';
+import poster3 from '@assets/videos/poster-3.jpg';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -15,32 +21,35 @@ interface Video {
   id: string;
   title: string;
   category: string;
-  embedUrl: string;
-  thumbnail?: string;
+  src: string;
+  poster: string;
   date: string;
 }
 
 const videos: Video[] = [
   {
     id: '1',
-    title: 'Wanda & Siphokazi — uMembeso Ceremony',
-    category: 'Traditional Ceremonies',
-    embedUrl: 'https://www.youtube.com/embed/placeholder1',
-    date: 'May 2026',
+    title: 'Pastel Garden Celebration',
+    category: 'Life Celebrations',
+    src: event1,
+    poster: poster1,
+    date: '2026',
   },
   {
     id: '2',
-    title: 'Majama\'s Sweet 16 Birthday Celebration',
-    category: 'Life Celebrations',
-    embedUrl: 'https://www.youtube.com/embed/placeholder2',
-    date: 'April 2026',
+    title: 'Monochrome Elegance — Reception Décor',
+    category: 'Weddings',
+    src: event2,
+    poster: poster2,
+    date: '2026',
   },
   {
     id: '3',
-    title: 'Legacy Unveiling — Dignified Send-Off',
+    title: 'A Dignified Send-Off',
     category: 'Memorial Events',
-    embedUrl: 'https://www.youtube.com/embed/placeholder3',
-    date: 'March 2026',
+    src: event3,
+    poster: poster3,
+    date: '2026',
   },
 ];
 
@@ -52,22 +61,24 @@ const categoryColors: Record<string, string> = {
   'Weddings': 'bg-rose-900/60 text-rose-200',
 };
 
-function PlaceholderCard({ video, onOpen }: { video: Video; onOpen: (v: Video) => void }) {
+function VideoCard({ video, onOpen }: { video: Video; onOpen: (v: Video) => void }) {
   return (
     <button
       onClick={() => onOpen(video)}
       data-testid={`video-card-${video.id}`}
       className="group w-full text-left focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
     >
-      <div className="relative overflow-hidden bg-card border border-border/40 aspect-video flex items-center justify-center transition-all duration-500 group-hover:border-primary/50">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5" />
-        <div className="relative z-10 flex flex-col items-center gap-4 p-6 text-center">
-          <div className="w-16 h-16 rounded-full border border-primary/40 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-            <Play size={22} className="translate-x-0.5" />
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">Coming Soon</p>
-            <p className="text-foreground/60 text-xs">Video will appear here once uploaded</p>
+      <div className="relative overflow-hidden bg-black border border-border/40 aspect-[9/16] flex items-center justify-center transition-all duration-500 group-hover:border-primary/50">
+        <img
+          src={video.poster}
+          alt={video.title}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30 transition-opacity duration-500 group-hover:from-black/50" />
+        <div className="relative z-10 flex flex-col items-center gap-3 text-center">
+          <div className="w-16 h-16 rounded-full bg-black/40 backdrop-blur-sm border border-white/60 flex items-center justify-center text-white group-hover:bg-primary group-hover:border-primary group-hover:text-primary-foreground transition-all duration-300">
+            <Play size={22} className="translate-x-0.5" fill="currentColor" />
           </div>
         </div>
         <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/20 transition-all duration-500" />
@@ -88,8 +99,6 @@ function PlaceholderCard({ video, onOpen }: { video: Video; onOpen: (v: Video) =
 }
 
 function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) {
-  const isPlaceholder = video.embedUrl.includes('placeholder');
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -103,7 +112,7 @@ function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) 
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-4xl"
+        className="relative w-full max-w-sm"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -114,28 +123,15 @@ function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) 
           <X size={28} />
         </button>
 
-        <div className="aspect-video bg-black border border-white/10 overflow-hidden">
-          {isPlaceholder ? (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-4 text-center p-8">
-              <Film size={48} className="text-primary/60" />
-              <div>
-                <p className="text-white/80 font-serif text-xl mb-2">{video.title}</p>
-                <p className="text-white/40 text-sm max-w-md">
-                  This video slot is ready — replace the YouTube embed URL in{' '}
-                  <code className="bg-white/10 px-1.5 py-0.5 rounded text-xs">video-showcase.tsx</code>{' '}
-                  with the real link to publish this clip.
-                </p>
-              </div>
-            </div>
-          ) : (
-            <iframe
-              src={`${video.embedUrl}?autoplay=1&rel=0`}
-              title={video.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full border-0"
-            />
-          )}
+        <div className="bg-black border border-white/10 overflow-hidden mx-auto max-h-[80vh] aspect-[9/16]">
+          <video
+            src={video.src}
+            poster={video.poster}
+            controls
+            autoPlay
+            playsInline
+            className="w-full h-full object-contain bg-black"
+          />
         </div>
 
         <div className="mt-4 flex items-center gap-3">
@@ -179,7 +175,7 @@ export function VideoShowcase() {
             <motion.div custom={3} variants={fadeUp} className="w-16 h-px bg-primary mx-auto" />
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto">
             {videos.map((video, i) => (
               <motion.div
                 key={video.id}
@@ -189,7 +185,7 @@ export function VideoShowcase() {
                 custom={i}
                 variants={fadeUp}
               >
-                <PlaceholderCard video={video} onOpen={setActiveVideo} />
+                <VideoCard video={video} onOpen={setActiveVideo} />
               </motion.div>
             ))}
           </div>
